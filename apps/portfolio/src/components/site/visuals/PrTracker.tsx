@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import s from "./PrTracker.module.css";
+import { numberLocale } from "@/content/i18n";
+import { useLocale } from "../locale";
 import { useLoop } from "./useLoop";
 
 // Treinos registrados sem internet entram no gráfico; quando a conexão volta,
@@ -9,21 +11,32 @@ import { useLoop } from "./useLoop";
 // recomeçar.
 const loads = [60, 62.5, 62.5, 65, 67.5, 67.5, 70, 72.5];
 const STEPS = loads.length + 4;
-const kg = (n: number) => n.toLocaleString("pt-BR");
+const text = {
+  pt: {
+    title: "Supino reto",
+    offline: (n: number) => `Offline, ${n} no aparelho`,
+    syncing: "Sincronizando",
+    synced: "Sincronizado",
+  },
+  en: {
+    title: "Bench press",
+    offline: (n: number) => `Offline, ${n} on device`,
+    syncing: "Syncing",
+    synced: "Synced",
+  },
+};
 
 export function PrTrackerVisual() {
+  const locale = useLocale();
+  const t = text[locale];
+  const kg = (n: number) => n.toLocaleString(numberLocale[locale]);
   const ref = useRef<HTMLDivElement>(null);
   const [step, setStep] = useLoop(ref, STEPS, 650);
   const [hover, setHover] = useState<number | null>(null);
 
   const shown = Math.min(step + 1, loads.length);
   const state = step < loads.length ? "offline" : step === loads.length ? "syncing" : "synced";
-  const label =
-    state === "offline"
-      ? `Offline, ${shown} no aparelho`
-      : state === "syncing"
-        ? "Sincronizando"
-        : "Sincronizado";
+  const label = state === "offline" ? t.offline(shown) : state === "syncing" ? t.syncing : t.synced;
 
   return (
     <div
@@ -33,7 +46,7 @@ export function PrTrackerVisual() {
       onPointerLeave={() => setHover(null)}
     >
       <div className={s.head}>
-        <span className={s.title}>Supino reto</span>
+        <span className={s.title}>{t.title}</span>
         <span className={s.pill} data-state={state}>
           <i />
           {label}

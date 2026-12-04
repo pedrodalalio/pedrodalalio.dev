@@ -1,16 +1,17 @@
-import { profile } from "@/content/profile";
+import { dict, type Locale } from "@/content/i18n";
+import { getProfile } from "@/content/profile";
 import { ExternalLink, ui } from "./ui";
 import styles from "./SiteFooter.module.css";
 
-export function SiteFooter() {
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const profile = getProfile(locale);
+  const t = dict[locale].footer;
   return (
     <footer id="contato" className={styles.footer}>
       <div className={styles.inner}>
         <div>
-          <h2 className={styles.title}>Contato</h2>
-          <p className={styles.lead}>
-            Aberto a novas oportunidades. Me chama por e-mail ou LinkedIn.
-          </p>
+          <h2 className={styles.title}>{t.title}</h2>
+          <p className={styles.lead}>{t.lead}</p>
         </div>
         <div className={ui.actions}>
           <a className={ui.primary} href={`mailto:${profile.email}`}>

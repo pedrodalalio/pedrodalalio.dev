@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import s from "./ManyAis.module.css";
+import { useLocale } from "../locale";
 import { useLoop } from "./useLoop";
 
 // Uma pergunta vai para três modelos; eles rascunham em paralelo, criticam
@@ -12,12 +13,17 @@ const models = [
   { id: "b", name: "Groq", y: 90 },
   { id: "c", name: "Mistral", y: 146 },
 ];
-const PHASES = ["pergunta", "rascunhos", "crítica", "revisão", "síntese", "pronto"];
+const phaseNames = {
+  pt: ["pergunta", "rascunhos", "crítica", "revisão", "síntese", "pronto"],
+  en: ["question", "drafts", "critique", "revision", "synthesis", "done"],
+};
+const PHASES = 6;
 
 export function ManyAisVisual() {
+  const names = phaseNames[useLocale()];
   const ref = useRef<HTMLDivElement>(null);
   // fase 0 limpa a tela; 1..6 seguem PHASES (a última é o estado completo)
-  const [phase, setPhase] = useLoop(ref, PHASES.length + 1, 1100);
+  const [phase, setPhase] = useLoop(ref, PHASES + 1, 1100);
   const [hover, setHover] = useState<string | null>(null);
 
   const lit = (id: string) => (hover === null || hover === id ? undefined : "");
@@ -105,7 +111,7 @@ export function ManyAisVisual() {
           <rect className={s.fline} x="270" y="96" width="34" height="3" rx="1.5" />
         </g>
       </svg>
-      <p className={s.caption}>{phase > 0 ? PHASES[phase - 1] : ""}</p>
+      <p className={s.caption}>{phase > 0 ? names[phase - 1] : ""}</p>
     </div>
   );
 }

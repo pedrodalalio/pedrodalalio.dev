@@ -12,7 +12,10 @@
 }
 
 .svg text {
-  font: 600 10px var(--font-instrument), system-ui, sans-serif;
+  font:
+    600 10px var(--font-instrument),
+    system-ui,
+    sans-serif;
   fill: var(--text);
 }
 

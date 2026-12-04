@@ -31,5 +31,5 @@
   margin: 0 auto;
   padding: 1.25rem var(--gutter) 2.5rem;
   font-size: 0.875rem;
-  color: color-mix(in oklab, var(--muted) 70%, var(--bg));
+  color: var(--muted);
 }

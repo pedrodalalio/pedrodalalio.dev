@@ -2,32 +2,41 @@
 
 import { useRef, useState } from "react";
 import s from "./NestForum.module.css";
+import { useLocale } from "../locale";
 import { useLoop } from "./useLoop";
 
 // Clean Architecture em camadas: a requisição entra pela borda, passa pelos
 // casos de uso, chega ao domínio e volta com a resposta. Passe o mouse numa
 // camada para ver o que ela faz; clique para mandar outra requisição.
 const C = 205; // centro dos anéis
-const layers = [
-  {
-    id: "infra",
-    r: 80,
-    label: "Infra",
-    note: "NestJS e Prisma ficam na borda e podem ser trocados.",
-  },
-  {
-    id: "app",
-    r: 54,
-    label: "Casos de uso",
-    note: "Perguntar, responder, votar, escolher a melhor resposta.",
-  },
-  { id: "domain", r: 28, label: "Domínio", note: "As regras do fórum, sem depender de framework." },
+const rings = [
+  { id: "infra", r: 80 },
+  { id: "app", r: 54 },
+  { id: "domain", r: 28 },
 ];
+const text = {
+  pt: {
+    infra: ["Infra", "NestJS e Prisma ficam na borda e podem ser trocados."],
+    app: ["Casos de uso", "Perguntar, responder, votar, escolher a melhor resposta."],
+    domain: ["Domínio", "As regras do fórum, sem depender de framework."],
+  },
+  en: {
+    infra: ["Infra", "NestJS and Prisma sit at the edge and can be swapped out."],
+    app: ["Use cases", "Ask, answer, vote, choose the best answer."],
+    domain: ["Domain", "The forum's rules, independent of any framework."],
+  },
+} as const;
 // posição x do pacote em cada fase (0 = fora, antes de entrar)
 const path = [40, 138, 164, C, 164, 40, 40];
 const active = ["", "infra", "app", "domain", "app", "infra", ""];
 
 export function NestForumVisual() {
+  const t = text[useLocale()];
+  const layers = rings.map((l) => ({
+    ...l,
+    label: t[l.id as keyof typeof t][0],
+    note: t[l.id as keyof typeof t][1],
+  }));
   const ref = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useLoop(ref, path.length, 900);
   const [hover, setHover] = useState<string | null>(null);

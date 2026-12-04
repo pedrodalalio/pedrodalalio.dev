@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { dict } from "@/content/i18n";
 import styles from "./HeroSignal.module.css";
+import { useLocale } from "./locale";
 
 // Várias linhas tracejadas e irregulares (o trabalho manual) convergem num nó.
 // Pulsos âmbar percorrem as linhas; cada um que chega acende o nó e sai do outro
@@ -63,6 +65,7 @@ function stroke(ctx: CanvasRenderingContext2D, pts: Pt[]) {
 }
 
 export function HeroSignal({ compact = false }: { compact?: boolean }) {
+  const hint = dict[useLocale()].hero;
   const band = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -400,8 +403,8 @@ export function HeroSignal({ compact = false }: { compact?: boolean }) {
       <canvas ref={ref} className={styles.canvas} aria-hidden />
       {!compact && (
         <p className={styles.hint} aria-hidden>
-          <span className={styles.mouse}>Role a página, passe o mouse ou clique</span>
-          <span className={styles.touch}>Role a página ou toque aqui</span>
+          <span className={styles.mouse}>{hint.mouse}</span>
+          <span className={styles.touch}>{hint.touch}</span>
         </p>
       )}
     </div>

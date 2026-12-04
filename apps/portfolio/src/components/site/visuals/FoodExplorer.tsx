@@ -2,15 +2,23 @@
 
 import { useRef, useState } from "react";
 import s from "./FoodExplorer.module.css";
+import { numberLocale } from "@/content/i18n";
+import { useLocale } from "../locale";
 import { useLoop } from "./useLoop";
 
 // O pedido sai do carrinho e anda pelos status até ser entregue.
 // Use o + e o − para mudar a quantidade.
-const statuses = ["Pendente", "Preparando", "Entregue"];
 const PRICE = 49.9;
-const brl = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const text = {
+  pt: { dish: "Risoto de cogumelos", statuses: ["Pendente", "Preparando", "Entregue"] },
+  en: { dish: "Mushroom risotto", statuses: ["Pending", "Preparing", "Delivered"] },
+};
 
 export function FoodExplorerVisual() {
+  const locale = useLocale();
+  const { dish, statuses } = text[locale];
+  const brl = (n: number) =>
+    n.toLocaleString(numberLocale[locale], { style: "currency", currency: "BRL" });
   const ref = useRef<HTMLDivElement>(null);
   // 0 = no carrinho; 1 pendente; 2-3 preparando; 4-5 entregue
   const [step] = useLoop(ref, 6, 1000);
@@ -22,7 +30,7 @@ export function FoodExplorerVisual() {
       <div className={s.item}>
         <span className={s.plate} aria-hidden />
         <span className={s.name}>
-          Risoto de cogumelos
+          {dish}
           <small>{brl(PRICE * qty)}</small>
         </span>
         <span className={s.qty}>

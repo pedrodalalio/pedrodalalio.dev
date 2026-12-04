@@ -11,7 +11,10 @@
 }
 
 .svg text {
-  font: 600 9.5px var(--font-instrument), system-ui, sans-serif;
+  font:
+    600 9.5px var(--font-instrument),
+    system-ui,
+    sans-serif;
   fill: var(--muted);
   text-anchor: middle;
   pointer-events: none;

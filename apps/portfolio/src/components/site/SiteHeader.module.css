@@ -81,6 +81,13 @@
   border-color: var(--muted);
 }
 
+/* Troca de idioma: discreta, ao lado do contato */
+.nav .lang {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
 @media (max-width: 560px) {
   .brand {
     font-size: 0;
@@ -130,8 +137,8 @@
   }
 }
 
-/* celulares bem estreitos: o contato continua no rodapé */
-@media (max-width: 340px) {
+/* celulares estreitos: o contato continua no rodapé */
+@media (max-width: 420px) {
   .nav .cta {
     display: none;
   }

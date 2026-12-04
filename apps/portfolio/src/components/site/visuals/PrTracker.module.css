@@ -31,8 +31,9 @@
   font-size: 0.7rem;
   font-weight: 600;
   white-space: nowrap;
-  color: var(--muted);
-  background: color-mix(in oklab, var(--muted) 14%, transparent);
+  /* mais claro que o --muted: o texto é pequeno e precisa de contraste */
+  color: color-mix(in oklab, var(--muted) 65%, var(--text));
+  background: color-mix(in oklab, var(--muted) 10%, transparent);
   transition:
     color 300ms ease,
     background-color 300ms ease;

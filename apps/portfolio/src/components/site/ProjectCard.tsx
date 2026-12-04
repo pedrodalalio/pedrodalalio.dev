@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
+import { dict, paths, type Locale } from "@/content/i18n";
 import type { Project } from "@/content/projects";
 import { ProjectVisual } from "./ProjectVisual";
 import { Arrow, ExternalLink } from "./ui";
@@ -9,7 +10,19 @@ import styles from "./ProjectCard.module.css";
 // visual, que fica por cima para dar para brincar com ele.
 // O visual tem o mesmo nome aqui e na página do projeto: ao abrir, ele "cresce"
 // do card até o topo da página.
-export function ProjectCard({ item }: { item: Project }) {
+// level: nível do título do card, para seguir a hierarquia da página (h2 logo
+// abaixo do h1, h3 dentro de uma seção).
+export function ProjectCard({
+  item,
+  locale,
+  level = 3,
+}: {
+  item: Project;
+  locale: Locale;
+  level?: 2 | 3;
+}) {
+  const Heading = level === 2 ? "h2" : "h3";
+  const t = dict[locale].projects;
   return (
     <article className={styles.card}>
       <ViewTransition name={`visual-${item.slug}`} share="morph" default="none">
@@ -18,15 +31,15 @@ export function ProjectCard({ item }: { item: Project }) {
         </div>
       </ViewTransition>
       <div className={styles.text}>
-        <h3>
+        <Heading>
           <Link
-            href={`/projetos/${item.slug}`}
+            href={paths(locale).project(item.slug)}
             transitionTypes={["nav-forward"]}
             className={styles.stretch}
           >
             {item.title}
           </Link>
-        </h3>
+        </Heading>
         <p>{item.summary}</p>
         <p className={styles.meta}>
           <span>
@@ -34,7 +47,7 @@ export function ProjectCard({ item }: { item: Project }) {
             {item.status && `, ${item.status.toLowerCase()}`}
           </span>
           <span className={styles.open}>
-            Ver projeto
+            {t.viewProject}
             <Arrow />
           </span>
         </p>
@@ -44,20 +57,30 @@ export function ProjectCard({ item }: { item: Project }) {
 }
 
 // Card final da lista: leva ao GitHub, onde está o resto.
-export function MoreCard({ href }: { href: string }) {
+export function MoreCard({
+  href,
+  locale,
+  level = 3,
+}: {
+  href: string;
+  locale: Locale;
+  level?: 2 | 3;
+}) {
+  const Heading = level === 2 ? "h2" : "h3";
+  const t = dict[locale].projects;
   return (
     <article className={`${styles.card} ${styles.more}`}>
       <div className={styles.text}>
-        <h3>
+        <Heading>
           <ExternalLink href={href} className={styles.stretch}>
-            Mais no GitHub
+            {t.more}
           </ExternalLink>
-        </h3>
-        <p>Estudos, experimentos e o código de todos os projetos.</p>
+        </Heading>
+        <p>{t.moreText}</p>
         <p className={styles.meta}>
           <span>{href.replace(/^https?:\/\//, "")}</span>
           <span className={styles.open}>
-            Abrir
+            {t.open}
             <Arrow />
           </span>
         </p>
