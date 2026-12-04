@@ -87,3 +87,52 @@
     gap: 0;
   }
 }
+
+/* Celular: área de toque de ~44px sem mudar o visual, e menu mais compacto */
+@media (max-width: 560px) {
+  .nav {
+    gap: 0.25rem;
+  }
+
+  .nav a:not(.cta) {
+    padding: 0.7rem 0.45rem;
+  }
+
+  .nav a[aria-current="page"]::after {
+    left: 0.45rem;
+    right: 0.45rem;
+    bottom: 0.35rem;
+  }
+
+  .nav .cta {
+    margin-left: 0.35rem;
+    padding: 0.55rem 0.75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav {
+    font-size: 0.95rem;
+  }
+
+  .nav a:not(.cta) {
+    padding-inline: 0.35rem;
+  }
+
+  .nav a[aria-current="page"]::after {
+    left: 0.35rem;
+    right: 0.35rem;
+  }
+
+  .nav .cta {
+    margin-left: 0.25rem;
+    padding: 0.5rem 0.65rem;
+  }
+}
+
+/* celulares bem estreitos: o contato continua no rodapé */
+@media (max-width: 340px) {
+  .nav .cta {
+    display: none;
+  }
+}

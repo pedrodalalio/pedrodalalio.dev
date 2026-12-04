@@ -79,7 +79,10 @@ export function HeroSignal({ compact = false }: { compact?: boolean }) {
     let node: Pt = { x: 0, y: 0 };
     let ctrl: Ctrl[] = [];
     let inputs: Path[] = [];
-    let output: Path = toPath([{ x: 0, y: 0 }, { x: 1, y: 0 }]);
+    let output: Path = toPath([
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+    ]);
     let pulses: Pulse[] = [];
     let rings: Ring[] = [];
     let next: number[] = [];

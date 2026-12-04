@@ -1,0 +1,83 @@
+.root {
+  width: min(100%, 22rem);
+  cursor: pointer;
+  user-select: none;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.svg text {
+  font: 600 9.5px var(--font-instrument), system-ui, sans-serif;
+  fill: var(--muted);
+  text-anchor: middle;
+  pointer-events: none;
+  transition: fill 300ms ease;
+}
+
+.wire {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.layer circle {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition:
+    stroke 300ms ease,
+    fill 300ms ease;
+}
+
+.layer[data-on] circle {
+  stroke: var(--amber);
+  fill: color-mix(in oklab, var(--amber) 9%, var(--surface));
+}
+
+.layer[data-on] text {
+  fill: var(--text);
+}
+
+.svg .req,
+.svg .res {
+  text-anchor: start;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.svg .req {
+  fill: var(--text);
+}
+
+.svg .res {
+  fill: var(--ok);
+}
+
+.req[data-on],
+.res[data-on] {
+  opacity: 1;
+}
+
+.packet {
+  fill: var(--amber);
+  filter: drop-shadow(0 0 4px var(--amber));
+  transition: transform 800ms var(--ease);
+}
+
+.packet[data-back] {
+  fill: var(--ok);
+  filter: drop-shadow(0 0 4px var(--ok));
+}
+
+.note {
+  min-height: 2.4em;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--muted);
+  text-align: center;
+}

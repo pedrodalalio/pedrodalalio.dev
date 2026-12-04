@@ -1,5 +1,5 @@
 import { profile } from "@/content/profile";
-import { ui } from "./ui";
+import { ExternalLink, ui } from "./ui";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
@@ -16,12 +16,12 @@ export function SiteFooter() {
           <a className={ui.primary} href={`mailto:${profile.email}`}>
             {profile.email}
           </a>
-          <a className={ui.secondary} href={profile.linkedin}>
+          <ExternalLink className={ui.secondary} href={profile.linkedin}>
             LinkedIn
-          </a>
-          <a className={ui.secondary} href={profile.github}>
+          </ExternalLink>
+          <ExternalLink className={ui.secondary} href={profile.github}>
             GitHub
-          </a>
+          </ExternalLink>
         </div>
       </div>
       <p className={styles.base}>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MoreCard, ProjectCard } from "@/components/site/ProjectCard";
-import { PageTransition, ui } from "@/components/site/ui";
+import { Arrow, ExternalLink, PageTransition, ui } from "@/components/site/ui";
 import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
+import { projects, studies } from "@/content/projects";
 import styles from "./projetos.module.css";
 
 export const metadata: Metadata = {
@@ -21,11 +21,7 @@ export default function Projetos() {
           {projects.length === 0 &&
             "Os primeiros entram aqui em breve; por enquanto, o código está no GitHub. "}
           O que faço nas empresas está em{" "}
-          <Link
-            className={styles.inline}
-            href="/experiencia"
-            transitionTypes={["page"]}
-          >
+          <Link className={styles.inline} href="/experiencia" transitionTypes={["page"]}>
             Experiência
           </Link>
           .
@@ -38,6 +34,23 @@ export default function Projetos() {
         ))}
         <MoreCard href={profile.github} />
       </div>
+
+      <section className={`${ui.wrap} ${styles.studies}`} aria-labelledby="estudos">
+        <h2 id="estudos" className={styles.studiesTitle}>
+          Outros estudos
+        </h2>
+        <ul>
+          {studies.map((study) => (
+            <li key={study.href}>
+              <ExternalLink href={study.href}>
+                <strong>{study.title}</strong>
+                <span>{study.summary}</span>
+                <Arrow />
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+      </section>
     </PageTransition>
   );
 }

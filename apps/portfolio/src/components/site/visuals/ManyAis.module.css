@@ -1,0 +1,161 @@
+.root {
+  position: relative;
+  width: min(100%, 22rem);
+  cursor: pointer;
+  user-select: none;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.svg text {
+  font: 600 10px var(--font-instrument), system-ui, sans-serif;
+  fill: var(--text);
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  bottom: -0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+/* conexões: desenham com stroke-dashoffset conforme a fase */
+.link {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 600ms var(--ease),
+    stroke 300ms ease,
+    opacity 300ms ease;
+}
+
+.critique {
+  stroke: var(--amber);
+  stroke-dasharray: 0.04 0.03;
+  opacity: 0;
+}
+
+.link[data-dim] {
+  opacity: 0.15;
+}
+
+.root:not([data-phase="0"]) .in {
+  stroke-dashoffset: 0;
+}
+
+.root[data-phase="1"] .in {
+  stroke: var(--amber);
+}
+
+.root:is([data-phase="3"], [data-phase="4"]) .critique {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  animation: flow 900ms linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -0.14;
+  }
+}
+
+.root:is([data-phase="5"], [data-phase="6"]) .out {
+  stroke-dashoffset: 0;
+  stroke: var(--amber);
+}
+
+.question rect,
+.model > rect:first-child,
+.final > rect:first-child {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition:
+    stroke 300ms ease,
+    opacity 300ms ease;
+}
+
+.question text {
+  font-size: 15px;
+  text-anchor: middle;
+  fill: var(--amber);
+}
+
+.root[data-phase="1"] .question rect {
+  stroke: var(--amber);
+}
+
+.model[data-dim] {
+  opacity: 0.35;
+}
+
+.model {
+  transition: opacity 300ms ease;
+}
+
+.model:hover > rect:first-child {
+  stroke: var(--amber);
+}
+
+/* linhas de texto do rascunho "digitando" */
+.line {
+  fill: var(--muted);
+  opacity: 0.5;
+  transform-box: fill-box;
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 700ms var(--ease);
+  transition-delay: calc(var(--i) * 120ms);
+}
+
+.root:not([data-phase="0"], [data-phase="1"]) .line {
+  scale: 1 1;
+}
+
+.line2 {
+  transition-delay: calc(var(--i) * 120ms + 250ms);
+}
+
+.check {
+  fill: var(--ok);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  transition-delay: calc(var(--i) * 120ms);
+}
+
+.root:is([data-phase="4"], [data-phase="5"], [data-phase="6"]) .check {
+  opacity: 1;
+}
+
+.root:is([data-phase="5"], [data-phase="6"]) .final > rect:first-child {
+  stroke: var(--amber);
+}
+
+.fline {
+  fill: var(--amber);
+  transform-box: fill-box;
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 600ms var(--ease);
+}
+
+.fline:nth-of-type(3) {
+  transition-delay: 150ms;
+}
+
+.fline:nth-of-type(4) {
+  transition-delay: 300ms;
+}
+
+.root[data-phase="6"] .fline {
+  scale: 1 1;
+}

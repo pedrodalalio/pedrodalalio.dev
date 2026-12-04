@@ -116,8 +116,10 @@
   transition: padding 400ms var(--ease);
 }
 
-.jobs a:hover {
-  padding-left: 0.6rem;
+@media (hover: hover) {
+  .jobs a:hover {
+    padding-left: 0.6rem;
+  }
 }
 
 .jobRole {

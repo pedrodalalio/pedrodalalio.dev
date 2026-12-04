@@ -77,6 +77,9 @@
 /* Link de texto com seta que anda no hover */
 .more {
   display: inline-flex;
+  /* área de toque maior sem empurrar o layout */
+  padding-block: 0.6rem;
+  margin-block: -0.6rem;
   align-items: center;
   gap: 0.45rem;
   font-weight: 600;
@@ -132,4 +135,13 @@
   border-radius: 6px;
   font-size: 0.875rem;
   color: var(--muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

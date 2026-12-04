@@ -26,10 +26,25 @@ export function Change({ before, after }: { before: string; after: string }) {
 // Envolve o conteúdo de cada página: entra e sai conforme o tipo de navegação.
 // Fica no page.tsx (e não no layout) porque o layout persiste entre rotas.
 export function PageTransition({ children }: { children: React.ReactNode }) {
-  const map = { page: "page", "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" };
+  const map = {
+    page: "page",
+    "nav-forward": "nav-forward",
+    "nav-back": "nav-back",
+    default: "none",
+  };
   return (
     <ViewTransition enter={map} exit={map} default="none">
       <div>{children}</div>
     </ViewTransition>
+  );
+}
+
+// Link para fora do site: abre em outra aba, sem fechar o portfolio.
+export function ExternalLink({ children, ...props }: React.ComponentProps<"a">) {
+  return (
+    <a target="_blank" rel="noopener noreferrer" {...props}>
+      {children}
+      <span className={styles.srOnly}> (abre em outra aba)</span>
+    </a>
   );
 }

@@ -1,0 +1,128 @@
+.root {
+  width: min(100%, 21rem);
+  padding: 0.9rem 1rem 0.7rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  user-select: none;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.head b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.chip {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  color: var(--amber);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    transform 200ms var(--ease);
+}
+
+.chip:hover {
+  background: color-mix(in oklab, var(--amber) 15%, transparent);
+}
+
+.chip:active {
+  transform: scale(0.94);
+}
+
+.chart {
+  display: flex;
+  gap: 0.25rem;
+  height: 6.8rem;
+}
+
+.col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.stack {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 2px;
+}
+
+.base {
+  height: calc(var(--b) * 70%);
+  border-radius: 3px;
+  background: var(--line-strong);
+}
+
+/* a parcela "cai" em cima do gasto do mês */
+.parcel {
+  height: calc(var(--p) * 100%);
+  border-radius: 3px;
+  background: var(--amber);
+  opacity: 0;
+  translate: 0 -1.5rem;
+  transition:
+    opacity 250ms ease,
+    translate 450ms var(--ease),
+    height 400ms var(--ease);
+}
+
+.parcel[data-on] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.month {
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.month[data-hover] {
+  color: var(--text);
+}
+
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.2rem);
+  z-index: 1;
+  translate: -50% 0;
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.66rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tip[data-edge="start"] {
+  left: 0;
+  translate: 0 0;
+}
+
+.tip[data-edge="end"] {
+  left: auto;
+  right: 0;
+  translate: 0 0;
+}
