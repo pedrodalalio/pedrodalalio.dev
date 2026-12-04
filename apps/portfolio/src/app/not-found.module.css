@@ -1,0 +1,25 @@
+.page {
+  padding-top: clamp(4rem, 14vh, 9rem);
+}
+
+/* Linha tracejada que se interrompe: o caminho que não chegou a lugar nenhum */
+.code {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.code::after {
+  content: "";
+  width: min(18rem, 40vw);
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 4px, transparent 4px 12px);
+  mask-image: linear-gradient(90deg, #000 60%, transparent);
+}
+
+.actions {
+  margin-top: 2rem;
+}

@@ -1,0 +1,10 @@
+.visual {
+  position: relative;
+  height: 14rem;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.large {
+  height: clamp(16rem, 34vw, 26rem);
+}

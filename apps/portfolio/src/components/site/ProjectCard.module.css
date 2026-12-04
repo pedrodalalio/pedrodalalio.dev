@@ -1,0 +1,95 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition:
+    border-color 250ms ease,
+    translate 400ms var(--ease);
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+  translate: 0 -3px;
+}
+
+.visual {
+  border-bottom: 1px solid var(--line);
+}
+
+.text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem 1.4rem 1.3rem;
+}
+
+.text h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.text > p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  font-size: 0.85rem;
+}
+
+.text > .meta {
+  color: color-mix(in oklab, var(--muted) 75%, var(--bg));
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--amber);
+  font-weight: 600;
+  opacity: 0;
+  translate: -6px 0;
+  transition:
+    opacity 250ms ease,
+    translate 400ms var(--ease);
+}
+
+.open svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.card:is(:hover, :focus-visible) .open {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (hover: none) {
+  .open {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.more {
+  justify-content: end;
+  min-height: 14rem;
+  background: transparent;
+  border-style: dashed;
+}
+
+.more .text {
+  flex: 0;
+}

@@ -1,0 +1,33 @@
+/* Tokens e casca compartilhada por todas as páginas do site */
+.site {
+  --bg: #0f2024;
+  --surface: #142a2f;
+  --soft: #183338;
+  --text: #e3ebe8;
+  --muted: #8ba39f;
+  --line: #24403f;
+  --line-strong: #36595a;
+  --amber: #f2b441;
+  --ok: #4fbf8b;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --max: 76rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.main {
+  flex: 1;
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
